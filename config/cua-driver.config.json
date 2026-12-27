@@ -1,0 +1,18 @@
+{
+  "cursor": {
+    "badges": "off",
+    "float": false,
+    "halo": false,
+    "motion": {
+      "timing": "native"
+    },
+    "rotate": "off"
+  },
+  "get_window_state": {
+    "timeout_ms": 800
+  },
+  "image": {
+    "format": "jpeg",
+    "quality": 78
+  }
+}

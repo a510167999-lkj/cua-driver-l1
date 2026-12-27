@@ -1,0 +1,15 @@
+{
+  "cua-driver": {
+    "command": "${HOME}/.local/bin/cua-driver",
+    "args": [
+      "mcp",
+      "--cursor-reduced-motion",
+      "on",
+      "--image-format",
+      "jpeg",
+      "--image-quality",
+      "78"
+    ],
+    "disabled": false
+  }
+}
