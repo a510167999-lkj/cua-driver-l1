@@ -1,12 +1,6 @@
 {
   "cursor": {
-    "badges": "off",
-    "float": false,
-    "halo": false,
-    "motion": {
-      "timing": "native"
-    },
-    "rotate": "off"
+    "badges": "off"
   },
   "get_window_state": {
     "timeout_ms": 800
@@ -14,5 +8,7 @@
   "image": {
     "format": "jpeg",
     "quality": 78
-  }
+  },
+  "max_image_dimension": 1120,
+  "telemetry_enabled": false
 }

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-VERSION="0.86.0"
+VERSION="0.89.0"
 APPLY_ONLY=false
 APPLY_MCP=false
 MAX_IMAGE_DIM=1120
@@ -12,7 +12,7 @@ usage() {
 Usage: ./scripts/install-and-apply.sh [options]
 
 Options:
-  --version <ver>   cua-driver release version to install (default: 0.86.0)
+  --version <ver>   cua-driver release version to install (default: 0.89.0)
   --apply-only      Skip binary install/upgrade; only apply L1 config & runtime tuning
   --apply-mcp       Merge Packed MCP cua-driver block into ~/.gemini/config/mcp_config.json
   -h, --help        Show this help
@@ -49,17 +49,19 @@ done
 install_from_github_release() {
   local tag="cua-driver-rs-v${VERSION}"
   local base_url="https://github.com/trycua/cua/releases/download/${tag}"
+  local raw_url="https://raw.githubusercontent.com/trycua/cua/${tag}/libs/cua-driver/scripts"
   local tmp_dir
   tmp_dir="$(mktemp -d)"
   trap 'rm -rf "$tmp_dir"' RETURN
 
-  echo "==> Downloading installer scripts from GitHub Release ${tag} (bypassing cua.ai)..."
+  echo "==> Downloading installer scripts from GitHub ${tag} (bypassing cua.ai)..."
   curl -fsSL "${base_url}/_install-rust.sh" -o "${tmp_dir}/_install-rust.sh"
-  curl -fsSL "${base_url}/_install-common.sh" -o "${tmp_dir}/_install-common.sh"
+  curl -fsSL "${base_url}/_install-common.sh" -o "${tmp_dir}/_install-common.sh" 2>/dev/null \
+    || curl -fsSL "${raw_url}/_install-common.sh" -o "${tmp_dir}/_install-common.sh"
   chmod +x "${tmp_dir}/_install-rust.sh"
 
   echo "==> Running official installer for ${VERSION}..."
-  CUA_DRIVER_VERSION="${VERSION}" bash "${tmp_dir}/_install-rust.sh"
+  CUA_DRIVER_RS_VERSION="${VERSION}" CUA_DRIVER_NO_CONNECT=1 CUA_DRIVER_NO_TEST=1 bash "${tmp_dir}/_install-rust.sh"
 }
 
 apply_config() {
@@ -109,7 +111,7 @@ apply_runtime_tuning() {
   if "${bin}" call set_config "{\"max_image_dimension\":${MAX_IMAGE_DIM}}" >/dev/null 2>&1; then
     echo "==> Applied runtime max_image_dimension=${MAX_IMAGE_DIM}"
   else
-    echo "INFO: Daemon not running or set_config skipped (will take persistent config on next start)"
+    echo "INFO: Daemon not running (persistent config in ~/.cua-driver/config.json will take effect on next start)"
   fi
 }
 

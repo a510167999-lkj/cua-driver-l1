@@ -1,0 +1,14 @@
+{
+  "cua-driver": {
+    "command": "${LOCALAPPDATA}\\Programs\\Cua\\cua-driver\\bin\\cua-driver.exe",
+    "args": [
+      "mcp",
+      "--no-overlay",
+      "--image-format",
+      "jpeg",
+      "--image-quality",
+      "78"
+    ],
+    "disabled": false
+  }
+}

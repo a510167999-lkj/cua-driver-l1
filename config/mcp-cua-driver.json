@@ -3,8 +3,7 @@
     "command": "${HOME}/.local/bin/cua-driver",
     "args": [
       "mcp",
-      "--cursor-reduced-motion",
-      "on",
+      "--no-overlay",
       "--image-format",
       "jpeg",
       "--image-quality",
